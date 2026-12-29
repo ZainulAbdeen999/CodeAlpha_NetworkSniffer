@@ -1,0 +1,115 @@
+﻿+--------------------------------------------------------------+
+| CodeAlpha  |  Basic Network Sniffer                          |
+| Mode: READ                                                   |
+| reading samples/demo_capture.pcap                            |
++--------------------------------------------------------------+
+
+[0001] 12:35:23.597  ARP               192.168.1.100 -> 192.168.1.1                      len=42     Who has 192.168.1.1? Tell 192.168.1.100
+        layers: Ethernet > ARP
+        mac a4:4c:c8:74:8f:7e -> 00:00:00:00:00:00
+[0002] 12:35:23.607  ARP               192.168.1.1 -> 192.168.1.100                      len=42     192.168.1.1 is at f0:9f:c2:12:34:56
+        layers: Ethernet > ARP
+        mac f0:9f:c2:12:34:56 -> a4:4c:c8:74:8f:7e
+[0003] 12:35:23.697  DNS               192.168.1.100:52344 -> 192.168.1.1:53             len=72     Standard query A neverssl.com
+        layers: Ethernet > IPv4 > UDP > DNS
+        mac a4:4c:c8:74:8f:7e -> f0:9f:c2:12:34:56 | ttl/hop-limit 64 | ports 52344 -> 53 | dns A neverssl.com | payload 30 byte(s)
+[0004] 12:35:23.727  DNS               192.168.1.1:53 -> 192.168.1.100:52344             len=100    Standard query response A neverssl.com -> 34.107.221.82
+        layers: Ethernet > IPv4 > UDP > DNS
+        mac f0:9f:c2:12:34:56 -> a4:4c:c8:74:8f:7e | ttl/hop-limit 64 | ports 53 -> 52344 | dns A neverssl.com -> 34.107.221.82 | payload 58 byte(s)
+[0005] 12:35:23.797  TCP               192.168.1.100:49812 -> 34.107.221.82:80           len=54     [SYN]
+        layers: Ethernet > IPv4 > TCP
+        mac a4:4c:c8:74:8f:7e -> f0:9f:c2:12:34:56 | ttl/hop-limit 64 | tcp flags [SYN] | ports 49812 -> 80
+[0006] 12:35:23.837  TCP               34.107.221.82:80 -> 192.168.1.100:49812           len=54     [SYN,ACK]
+        layers: Ethernet > IPv4 > TCP
+        mac f0:9f:c2:12:34:56 -> a4:4c:c8:74:8f:7e | ttl/hop-limit 64 | tcp flags [SYN,ACK] | ports 80 -> 49812
+[0007] 12:35:23.847  TCP               192.168.1.100:49812 -> 34.107.221.82:80           len=54     [ACK]
+        layers: Ethernet > IPv4 > TCP
+        mac a4:4c:c8:74:8f:7e -> f0:9f:c2:12:34:56 | ttl/hop-limit 64 | tcp flags [ACK] | ports 49812 -> 80
+[0008] 12:35:23.857  HTTP              192.168.1.100:49812 -> 34.107.221.82:80           len=180    GET /index.html | Host: neverssl.com
+        layers: Ethernet > IPv4 > TCP > HTTP
+        mac a4:4c:c8:74:8f:7e -> f0:9f:c2:12:34:56 | ttl/hop-limit 64 | tcp flags [PSH,ACK] | ports 49812 -> 80 | payload 126 byte(s)
+[0009] 12:35:23.907  HTTP              34.107.221.82:80 -> 192.168.1.100:49812           len=237    HTTP/1.1 200 OK
+        layers: Ethernet > IPv4 > TCP > HTTP
+        mac f0:9f:c2:12:34:56 -> a4:4c:c8:74:8f:7e | ttl/hop-limit 64 | tcp flags [PSH,ACK] | ports 80 -> 49812 | payload 183 byte(s)
+[0010] 12:35:23.917  TCP               34.107.221.82:80 -> 192.168.1.100:49812           len=54     [FIN,ACK]
+        layers: Ethernet > IPv4 > TCP
+        mac f0:9f:c2:12:34:56 -> a4:4c:c8:74:8f:7e | ttl/hop-limit 64 | tcp flags [FIN,ACK] | ports 80 -> 49812
+[0011] 12:35:24.397  TLS               192.168.1.100:49813 -> 93.184.216.34:443          len=159    TLS ClientHello | SNI: example.com
+        layers: Ethernet > IPv4 > TCP > TLS
+        mac a4:4c:c8:74:8f:7e -> f0:9f:c2:12:34:56 | ttl/hop-limit 64 | tcp flags [PSH,ACK] | ports 49813 -> 443 | sni example.com | payload 105 byte(s)
+[0012] 12:35:24.457  TLS               93.184.216.34:443 -> 192.168.1.100:49813          len=109    TLS Handshake (55 bytes)
+        layers: Ethernet > IPv4 > TCP > TLS
+        mac f0:9f:c2:12:34:56 -> a4:4c:c8:74:8f:7e | ttl/hop-limit 64 | tcp flags [PSH,ACK] | ports 443 -> 49813 | payload 55 byte(s)
+[0013] 12:35:24.547  TLS               192.168.1.100:49813 -> 93.184.216.34:443          len=83     TLS ApplicationData (29 bytes)
+        layers: Ethernet > IPv4 > TCP > TLS
+        mac a4:4c:c8:74:8f:7e -> f0:9f:c2:12:34:56 | ttl/hop-limit 64 | tcp flags [PSH,ACK] | ports 49813 -> 443 | payload 29 byte(s)
+[0014] 12:35:25.097  ICMP              192.168.1.100 -> 8.8.8.8                          len=42     Echo (ping) request id=1 seq=1
+        layers: Ethernet > IPv4 > ICMP
+        mac a4:4c:c8:74:8f:7e -> f0:9f:c2:12:34:56 | ttl/hop-limit 64
+[0015] 12:35:25.117  ICMP              8.8.8.8 -> 192.168.1.100                          len=42     Echo (ping) reply id=1 seq=1
+        layers: Ethernet > IPv4 > ICMP
+        mac f0:9f:c2:12:34:56 -> a4:4c:c8:74:8f:7e | ttl/hop-limit 64
+[0016] 12:35:25.697  TCP               192.168.1.100:51234 -> 192.168.1.50:22            len=54     [SYN]
+        layers: Ethernet > IPv4 > TCP
+        mac a4:4c:c8:74:8f:7e -> f0:9f:c2:12:34:56 | ttl/hop-limit 64 | tcp flags [SYN] | ports 51234 -> 22
+[0017] 12:35:25.707  TCP               192.168.1.50:22 -> 192.168.1.100:51234            len=54     [SYN,ACK]
+        layers: Ethernet > IPv4 > TCP
+        mac f0:9f:c2:aa:bb:cc -> a4:4c:c8:74:8f:7e | ttl/hop-limit 64 | tcp flags [SYN,ACK] | ports 22 -> 51234
+[0018] 12:35:25.747  SSH               192.168.1.50:22 -> 192.168.1.100:51234            len=96     SSH banner: SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.5
+        layers: Ethernet > IPv4 > TCP > SSH
+        mac f0:9f:c2:aa:bb:cc -> a4:4c:c8:74:8f:7e | ttl/hop-limit 64 | tcp flags [PSH,ACK] | ports 22 -> 51234 | payload 42 byte(s)
+[0019] 12:35:26.197  UDP               192.168.1.100:55110 -> 192.168.1.5:514            len=103    UDP payload (61 bytes) | <134>1 2026-01-15T10:30:00Z demo app - - - sample UDP payload
+        layers: Ethernet > IPv4 > UDP
+        mac a4:4c:c8:74:8f:7e -> f0:9f:c2:12:34:56 | ttl/hop-limit 64 | ports 55110 -> 514 | payload 61 byte(s)
+
+======================== CAPTURE SUMMARY =========================
+  Packets captured : 19
+  Bytes on the wire: 1,631
+  Capture duration : 2.600 s
+  Average packet   : 85.8 bytes
+  Packets / second : 7.31
+
+  Protocol mix
+    Protocol      Packets   Share  Distribution
+    TCP                 6   31.6%  ######################
+    TLS                 3   15.8%  ###########
+    ARP                 2   10.5%  #######
+    DNS                 2   10.5%  #######
+    HTTP                2   10.5%  #######
+    ICMP                2   10.5%  #######
+    SSH                 1    5.3%  ####
+    UDP                 1    5.3%  ####
+
+  Top source IPs / MACs
+    192.168.1.100  10
+    34.107.221.82  3
+    192.168.1.1    2
+    192.168.1.50   2
+    93.184.216.34  1
+
+  Top destination IPs / MACs
+    192.168.1.100  9
+    34.107.221.82  3
+    192.168.1.1    2
+    93.184.216.34  2
+    8.8.8.8        1
+
+  Top conversations
+    192.168.1.100 -> 34.107.221.82  3
+    34.107.221.82 -> 192.168.1.100  3
+    192.168.1.100 -> 192.168.1.1    2
+    192.168.1.1 -> 192.168.1.100    2
+    192.168.1.100 -> 93.184.216.34  2
+
+  Top destination ports
+    80/TCP        2
+    49812/TCP     2
+    443/TLS       2
+    53/DNS        1
+    52344/DNS     1
+
+  Top source ports
+    49812/TCP     2
+    80/TCP        2
+    49813/TLS     2
+
